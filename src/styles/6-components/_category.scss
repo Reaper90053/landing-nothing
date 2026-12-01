@@ -1,0 +1,84 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-category__grid {
+  margin-bottom: 16px;
+}
+
+.c-category__media {
+  height: 130px;
+  overflow: hidden;
+  background-color: map.get($colors, surface);
+  border-radius: map.get($radii, image);
+
+  @include mq(tablet) {
+    height: 184px;
+  }
+
+  @include mq(desktop) {
+    height: 324px;
+  }
+}
+
+.c-category__grid--wide-left .c-category__media:first-child {
+  @include mq(tablet) {
+    grid-column: span 4;
+  }
+
+  @include mq(desktop) {
+    grid-column: span 8;
+  }
+}
+
+.c-category__grid--wide-left .c-category__media:last-child {
+  @include mq(tablet) {
+    grid-column: span 2;
+  }
+
+  @include mq(desktop) {
+    grid-column: span 4;
+  }
+}
+
+.c-category__grid--wide-right .c-category__media:first-child {
+  @include mq(tablet) {
+    grid-column: span 2;
+  }
+
+  @include mq(desktop) {
+    grid-column: span 4;
+  }
+}
+
+.c-category__grid--wide-right .c-category__media:last-child {
+  @include mq(tablet) {
+    grid-column: span 4;
+  }
+
+  @include mq(desktop) {
+    grid-column: span 8;
+  }
+}
+
+.c-category__img,
+.c-category__img > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform $transition-base;
+}
+
+.c-category:hover .c-category__img > * {
+  transform: scale(1.03);
+}
+
+.c-category__title {
+  font-size: rem(18);
+  line-height: 1.4;
+
+  @include mq(tablet) {
+    font-size: rem(24);
+  }
+}

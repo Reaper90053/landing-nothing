@@ -1,0 +1,27 @@
+@use '../2-tools/mixins' as *;
+
+.c-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @include mq(tablet) {
+    gap: 56px;
+  }
+}
+
+.c-categories__actions {
+  margin-top: 40px;
+
+  @include mq(tablet) {
+    margin-top: 56px;
+  }
+}
+
+.c-categories__button {
+  grid-column: 1 / -1;
+
+  @include mq(desktop) {
+    grid-column: span 4;
+  }
+}

@@ -1,0 +1,39 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  padding-inline: 48px;
+  font-family: $font-heading;
+  font-size: rem(16);
+  font-weight: 700;
+  line-height: 1.68;
+  color: map.get($colors, page);
+  cursor: pointer;
+  background-color: map.get($colors, ink);
+  border: 2px solid map.get($colors, ink);
+  border-radius: map.get($radii, control);
+  transition:
+    color $transition-base,
+    background-color $transition-base,
+    border-color $transition-base;
+
+  @include focus-ring;
+
+  &:hover {
+    color: map.get($colors, ink);
+    background-color: map.get($colors, surface);
+    border-color: map.get($colors, button-hover-border);
+  }
+
+  &:active {
+    color: map.get($colors, page);
+    background-color: map.get($colors, pressed);
+    border-color: map.get($colors, pressed);
+  }
+}
