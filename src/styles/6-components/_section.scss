@@ -1,0 +1,19 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-section__title {
+  margin-bottom: 48px;
+  font-size: rem(32);
+  line-height: 1;
+  color: map.get($colors, ink);
+
+  @include mq(tablet) {
+    margin-bottom: 56px;
+    font-size: rem(40);
+  }
+
+  @include mq(desktop) {
+    font-size: rem(48);
+  }
+}
