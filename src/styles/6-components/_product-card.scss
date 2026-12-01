@@ -1,0 +1,56 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-product-card__media {
+  aspect-ratio: 1 / 1;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background-color: map.get($colors, surface);
+  border-radius: map.get($radii, image);
+
+  @include mq(tablet) {
+    aspect-ratio: 600 / 480;
+  }
+
+  @include mq(desktop) {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.c-product-card__img,
+.c-product-card__img > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform $transition-base;
+}
+
+.c-product-card:hover .c-product-card__img > * {
+  transform: scale(1.04);
+}
+
+.c-product-card__title {
+  margin-bottom: 8px;
+  font-size: rem(18);
+  line-height: 1.4;
+}
+
+.c-product-card__desc {
+  margin-bottom: 12px;
+  font-size: rem(16);
+  line-height: 1.4;
+}
+
+.c-product-card__price {
+  margin-top: auto;
+  font-family: $font-heading;
+  font-size: rem(16);
+  font-weight: 700;
+  line-height: 1.4;
+}
