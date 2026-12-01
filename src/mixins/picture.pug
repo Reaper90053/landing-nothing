@@ -1,33 +1,16 @@
-mixin picture(name, alt, isLazy = true, sizes = '(min-width: 1280px) 360px, (min-width: 768px) 50vw, 100vw', width = 800, height = 600)
+mixin picture(name, alt, isLazy = true, hasLarge = false, sizes = '(min-width: 1260px) 380px, (min-width: 744px) 50vw, 100vw')
+  - const maxW = hasLarge ? 1600 : 800
+  - const avifSet = hasLarge ? `/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w, /src/assets/images/${name}-1600.avif 1600w` : `/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w`
+  - const webpSet = hasLarge ? `/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w, /src/assets/images/${name}-1600.webp 1600w` : `/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w`
   picture
-    source(
-      type='image/avif',
-      srcset=`/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w`,
-      sizes=sizes
-    )
-    source(
-      type='image/webp',
-      srcset=`/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w`,
-      sizes=sizes
-    )
+    source(type='image/avif', srcset=avifSet, sizes=sizes)
+    source(type='image/webp', srcset=webpSet, sizes=sizes)
     if isLazy
-      img(
-        src=`/src/assets/images/${name}-800.jpg`,
-        srcset=`/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w`,
-        sizes=sizes,
-        alt=alt,
-        width=width,
-        height=height,
-        loading='lazy',
-        decoding='async'
-      )&attributes(attributes)
+      img(src=`/src/assets/images/${name}-${maxW}.jpg`, alt=alt, loading='lazy', decoding='async')&attributes(attributes)
     else
       img(
-        src=`/src/assets/images/${name}-800.jpg`,
-        srcset=`/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w`,
-        sizes=sizes,
+        src=`/src/assets/images/${name}-${maxW}.jpg`,
         alt=alt,
-        width=width,
-        height=height,
-        fetchpriority='high'
+        fetchpriority='high',
+        decoding='async'
       )&attributes(attributes)
