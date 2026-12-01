@@ -1,0 +1,101 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: $font-heading;
+  font-size: rem(18);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: map.get($colors, ink);
+  transition: opacity $transition-base;
+
+  @include mq(tablet) {
+    font-size: rem(24);
+  }
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.c-logo__reg {
+  margin-left: 2px;
+  font-size: 0.65em;
+  vertical-align: super;
+}
+
+.c-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 24px;
+
+  @include mq(tablet) {
+    padding-block: 32px;
+  }
+}
+
+.c-header__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+
+  @include mq(tablet) {
+    gap: 32px;
+  }
+}
+
+.c-header__phone {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: map.get($colors, ink);
+}
+
+.c-header__phone-text {
+  display: none;
+
+  @include mq(desktop) {
+    position: absolute;
+    right: calc(100% + 12px);
+    display: block;
+    font-family: $font-heading;
+    font-size: rem(12);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(8px);
+    transition:
+      opacity $transition-base,
+      transform $transition-base;
+  }
+}
+
+.c-header__phone:hover .c-header__phone-text,
+.c-header__phone:focus-visible .c-header__phone-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.c-header__icon,
+.c-header__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition:
+    transform $transition-base,
+    opacity $transition-base;
+}
+
+.c-header__burger:hover {
+  transform: scale(1.08);
+}
