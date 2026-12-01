@@ -1,0 +1,41 @@
+$colors: (
+  ink: #292929,
+  contact-ink: #191919,
+  muted: #7e7e83,
+  placeholder: #7e7e83,
+  page: #fff,
+  surface: #f8f8fa,
+  menu: #e5e6e8,
+  button-hover-border: #f0f1f4,
+  input-hover-border: #d5d7de,
+  pressed: #111,
+  error: #eb5757,
+);
+$radii: (
+  square: 0,
+  image: 4px,
+  control: 8px,
+);
+$font-heading: 'Space Grotesk', sans-serif;
+$font-body: 'Space Mono', monospace;
+$breakpoints: (
+  tablet: 744px,
+  desktop: 1260px,
+);
+$container-max-width: 1260px;
+$grid-margins: (
+  mobile: 20px,
+  tablet: 72px,
+  desktop: 120px,
+);
+$grid-gutters: (
+  mobile: 20px,
+  tablet: 24px,
+  desktop: 24px,
+);
+$grid-columns: (
+  mobile: 2,
+  tablet: 6,
+  desktop: 12,
+);
+$transition-base: 0.3s ease;

@@ -1,8 +1,20 @@
-// ITCSS Architecture:
-// 1. Settings
-// 2. Tools
-// 3. Generic
-// 4. Elements
-// 5. Objects
-// 6. Components
-// 7. Utilities
+@use '1-settings/tokens' as *;
+@use '2-tools/mixins' as *;
+@use '3-generic/reset';
+@use '4-elements/base';
+@use '5-objects/layout';
+@use '6-components/page';
+@use '6-components/header';
+@use '6-components/menu';
+@use '6-components/hero';
+@use '6-components/section';
+@use '6-components/recommended';
+@use '6-components/product-card';
+@use '6-components/categories';
+@use '6-components/category';
+@use '6-components/button';
+@use '6-components/banner';
+@use '6-components/about';
+@use '6-components/contacts';
+@use '6-components/field';
+@use '7-utilities/utilities';

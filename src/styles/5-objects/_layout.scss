@@ -1,0 +1,34 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.o-container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: map.get($grid-margins, mobile);
+
+  @include mq(tablet) {
+    padding-inline: map.get($grid-margins, tablet);
+  }
+
+  @include mq(desktop) {
+    padding-inline: map.get($grid-margins, desktop);
+  }
+}
+
+.o-grid {
+  display: grid;
+  grid-template-columns: repeat(map.get($grid-columns, mobile), 1fr);
+  gap: map.get($grid-gutters, mobile);
+
+  @include mq(tablet) {
+    grid-template-columns: repeat(map.get($grid-columns, tablet), 1fr);
+    gap: map.get($grid-gutters, tablet);
+  }
+
+  @include mq(desktop) {
+    grid-template-columns: repeat(map.get($grid-columns, desktop), 1fr);
+    gap: map.get($grid-gutters, desktop);
+  }
+}
