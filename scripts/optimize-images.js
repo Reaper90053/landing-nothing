@@ -11,11 +11,11 @@ const IMAGES = [
   { name: 'product-phone-1', widths: [400, 800] },
   { name: 'product-ear-2', widths: [400, 800] },
   { name: 'product-ear-stick', widths: [400, 800] },
-  { name: 'category-all-1', widths: [400, 800] },
+  { name: 'category-all-1', widths: [400, 800, 1600] },
   { name: 'category-all-2', widths: [400, 800] },
   { name: 'category-audio-1', widths: [400, 800] },
-  { name: 'category-audio-2', widths: [400, 800] },
-  { name: 'category-acc-1', widths: [400, 800] },
+  { name: 'category-audio-2', widths: [400, 800, 1600] },
+  { name: 'category-acc-1', widths: [400, 800, 1600] },
   { name: 'category-acc-2', widths: [400, 800] },
 ]
 
