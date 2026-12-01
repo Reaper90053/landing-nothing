@@ -1,0 +1,36 @@
+@use '../2-tools/mixins' as *;
+
+.c-about__title {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+
+  @include mq(tablet) {
+    grid-column: 1 / 4;
+    margin-bottom: 0;
+  }
+
+  @include mq(desktop) {
+    grid-column: 1 / 6;
+  }
+}
+
+.c-about__content {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include mq(tablet) {
+    grid-column: 4 / 7;
+  }
+
+  @include mq(desktop) {
+    grid-column: 6 / 13;
+  }
+}
+
+.c-about__text {
+  font-size: rem(16);
+  line-height: 1.4;
+  white-space: pre-line;
+}

@@ -1,28 +1,152 @@
-extends ../layouts/main
+extends ../layouts/default
 
-block append meta
-  include ../includes/meta
+block content
+  #page-top.c-page
+    aside#menu.c-menu.c-page__menu(aria-label='Mobile navigation')
+      .o-container.c-menu__inner
+        .c-menu__top
+          a.c-logo(href='#page-top', aria-label='Nothing Home')
+            span.c-logo__text NOTHING
+            span.c-logo__reg (R)
 
-block fonts
-  include ../includes/fonts
+          a.c-menu__close(href='#page-top', aria-label='Close menu')
+            svg(width='24', height='24', aria-hidden='true')
+              use(href='#icon-close')
 
-block mixins
-  include ../mixins/index
+        nav.c-menu__nav
+          ul.c-menu__list
+            each item in siteData.nav
+              li.c-menu__item
+                a.c-menu__link(href=item.href)= item.label
 
-block data
-  include ../data/data
+        .c-menu__contacts
+          a.c-menu__phone(href=siteData.phoneHref)= siteData.phone
+          a.c-menu__cta(href=siteData.phoneHref) CALL TO ORDER
 
-block header-content
-  include ../components/header
+    main.c-main
+      section.c-hero
+        header.c-header.c-hero__header
+          .o-container.c-header__inner
+            a.c-logo(href='#page-top', aria-label='Nothing Home')
+              span.c-logo__text NOTHING
+              span.c-logo__reg (R)
 
-block main-content
-  include ../components/sections/hero
-  include ../components/sections/works
-  include ../components/sections/services
-  include ../components/sections/testimonial
-  include ../components/sections/stats
-  include ../components/sections/journal
-  include ../components/sections/clients
+            .c-header__actions
+              a.c-header__phone(href=siteData.phoneHref, aria-label=`Call ${siteData.phone}`)
+                span.c-header__phone-text= siteData.phone
+                svg.c-header__icon(width='24', height='24', aria-hidden='true')
+                  use(href='#icon-phone')
 
-block footer-content
-  include ../components/footer
+              a.c-header__burger(href='#menu', aria-label='Open menu')
+                svg(width='24', height='24', aria-hidden='true')
+                  use(href='#icon-burger')
+
+        .c-hero__media
+          +picture(siteData.hero.image, siteData.hero.alt, false, true, '100vw').c-hero__img
+
+        .o-container.c-hero__container
+          .o-grid
+            h1.c-hero__title= siteData.hero.title
+
+      section#recommended.c-section.c-page__section
+        .o-container
+          h2.c-section__title Recommended
+          .o-grid.c-recommended
+            each product in siteData.recommended
+              article.c-product-card.c-recommended__item
+                .c-product-card__media
+                  +picture(
+                    product.image,
+                    product.alt,
+                    true,
+                    false,
+                    '(min-width: 1260px) 324px, (min-width: 744px) 600px, 280px',
+                  ).c-product-card__img
+                h3.c-product-card__title= product.title
+                p.c-product-card__desc= product.description
+                p.c-product-card__price= product.price
+
+      section#categories.c-section.c-page__section.c-page__section--categories
+        .o-container
+          h2.c-section__title Browse Nothing products by category
+          .c-categories
+            each category in siteData.categories
+              article.c-category.c-categories__item
+                .o-grid(class=`c-category__grid c-category__grid--${category.layout}`)
+                  each img in category.images
+                    .c-category__media
+                      +picture(
+                        img.name,
+                        img.alt,
+                        true,
+                        false,
+                        '(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px',
+                      ).c-category__img
+                h3.c-category__title= category.title
+
+          .o-grid.c-categories__actions
+            a.c-button.c-categories__button(href='#contact') View all
+
+      section.c-banner.c-page__banner(aria-label='Hardware texture banner')
+        +picture(siteData.banner.image, siteData.banner.alt, true, true, '100vw').c-banner__img
+
+      section#about.c-section.c-page__section.c-page__section--after-banner
+        .o-container
+          .o-grid.c-about
+            h2.c-section__title.c-about__title= siteData.about.title
+            .c-about__content
+              each paragraph in siteData.about.paragraphs
+                p.c-about__text= paragraph
+
+    footer#contact.c-section.c-contacts.c-page__section.c-page__section--contacts
+      .o-container
+        h2.c-section__title= siteData.contact.title
+        .o-grid.c-contacts__grid
+          form.c-contacts__form(action='#', method='post')
+            .c-field.c-contacts__field
+              label.u-visually-hidden(for='contact-name') Name
+              input#contact-name.c-field__control(
+                type='text',
+                name='name',
+                autocomplete='name',
+                placeholder='Name',
+                required
+              )
+
+            .c-field.c-contacts__field
+              label.u-visually-hidden(for='contact-email') Email
+              input#contact-email.c-field__control(
+                type='email',
+                name='email',
+                autocomplete='email',
+                placeholder='Email',
+                required
+              )
+
+            .c-field.c-contacts__field
+              label.u-visually-hidden(for='contact-message') Message
+              textarea#contact-message.c-field__control.c-field__control--textarea(
+                name='message',
+                placeholder='Message',
+                rows='5',
+                required
+              )
+
+            button.c-button.c-contacts__submit(type='submit') Send
+
+          address.c-contacts__info
+            .c-contacts__block
+              span.c-contacts__label Phone
+              a.c-contacts__value(href=siteData.phoneHref)= siteData.phone
+
+            .c-contacts__block
+              span.c-contacts__label Email
+              a.c-contacts__value(href=`mailto:${siteData.email}`)= siteData.email
+
+            .c-contacts__block
+              span.c-contacts__label Address
+              a.c-contacts__value.c-contacts__value--multiline(
+                href=siteData.addressHref,
+                target='_blank',
+                rel='noopener noreferrer'
+              )= siteData.address
