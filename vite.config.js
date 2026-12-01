@@ -59,6 +59,9 @@ export default {
   },
   plugins: [
     vituum({
+      pages: {
+        dir: './src/pages',
+      },
       imports: {
         filenamePattern: {
           '+.css': [],
